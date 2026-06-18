@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3-Phase Breakdown</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #fff; }
+    h2 { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+    p  { font-size: 13px; color: #666; margin-bottom: 14px; }
+    .legend { display:flex; gap:16px; margin-top:8px; font-size:12px; color:#666; flex-wrap:wrap; }
+    .legend span { display:flex; align-items:center; gap:4px; }
+    .dot { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <h2>3-phase breakdown per recording day</h2>
+  <p>Every day splits into the same three phases. HOT = above 81.10&deg;C. TRANSITION = 45.0-81.10&deg;C. COOL = below 45.0&deg;C.</p>
+  <div style="position:relative; width:100%; height:400px;">
+    <canvas id="chartPhases" role="img" aria-label="Stacked bar chart showing each day is roughly 5% hot, 63% transition, 30% cool">Phase split is consistent: ~5% hot, ~63% transition, ~30% cool across all days.</canvas>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:rgba(226,75,74,0.8);"></span>Hot &gt;81.10&deg;C</span>
+    <span><span class="dot" style="background:rgba(55,138,221,0.65);"></span>Transition 45.0-81.10&deg;C</span>
+    <span><span class="dot" style="background:rgba(29,158,117,0.65);"></span>Cool &lt;45.0&deg;C</span>
+  </div>
+
+<script>
+const days  = ['Mar 4','Mar 11','Mar 13','Mar 16','Mar 17','Mar 18','Mar 20','Mar 23','Mar 24','Apr 1','Apr 2','Apr 6','Apr 8'];
+const hot   = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 5];
+const trans = [68,62,61,63,65,63,63,63,65,63,62,65,66];
+const cool  = [25,31,32,31,29,30,31,30,28,30,32,29,28];
+
+new Chart(document.getElementById('chartPhases'), {
+  type: 'bar',
+  data: {
+    labels: days,
+    datasets: [
+      { label: 'Hot phase (>81.10\u00B0C)',       data: hot,   backgroundColor: 'rgba(226,75,74,0.8)',  borderWidth: 0 },
+      { label: 'Transition (45.0-81.10\u00B0C)',  data: trans, backgroundColor: 'rgba(55,138,221,0.65)', borderWidth: 0 },
+      { label: 'Cool phase (<45.0\u00B0C)',       data: cool,  backgroundColor: 'rgba(29,158,117,0.65)', borderWidth: 0 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%'
+        }
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+        ticks: { font: { size: 12 }, maxRotation: 45, autoSkip: false }
+      },
+      y: {
+        stacked: true,
+        title: { display: true, text: '% of recording day' },
+        ticks: { callback: v => v + '%' },
+        max: 100
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

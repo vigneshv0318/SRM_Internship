@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Temperature Trend</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f7f8fb;
+      color: #111827;
+      font-family: Segoe UI, Arial, sans-serif;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      color: #5d6678;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d9dee8;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .label {
+      color: #647085;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .value {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 750;
+    }
+    .chart-card {
+      background: #fff;
+      border: 1px solid #d9dee8;
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 520px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 440px;
+      width: 100%;
+    }
+    .note {
+      margin-top: 12px;
+      color: #5d6678;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chart-wrap { height: 360px; }
+    }
+    @media (max-width: 560px) {
+      body { padding: 14px; }
+      .kpis { grid-template-columns: 1fr; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Daily Temperature Trend</h1>
+  <div class="subtitle">Daily average temperature trend from <strong>merged_all_cleaned.csv</strong>. Values are displayed as °C labels only; the underlying numbers are not converted.</div>
+
+  <section class="kpis">
+    <div class="card"><div class="label">Recording days</div><div class="value" id="days"></div></div>
+    <div class="card"><div class="label">Cleaned readings</div><div class="value" id="rows"></div></div>
+    <div class="card"><div class="label">Average temperature</div><div class="value" id="avg"></div></div>
+    <div class="card"><div class="label">Temperature range</div><div class="value" id="range"></div></div>
+  </section>
+
+  <section class="chart-card">
+    <div class="chart-wrap">
+      <canvas id="dailyTrend"></canvas>
+    </div>
+    <div class="note">Blue line = daily average temperature. Orange line = 7-day moving average. Light band = daily minimum to maximum range. Hover over any date to inspect exact values.</div>
+  </section>
+
+<script>
+const data = {"labels": ["04/03/2026", "11/03/2026", "13/03/2026", "16/03/2026", "17/03/2026", "18/03/2026", "20/03/2026", "23/03/2026", "24/03/2026", "01/04/2026", "02/04/2026", "06/04/2026", "08/04/2026"], "avg": [55.624, 54.602, 54.205, 54.569, 54.942, 54.619, 54.389, 54.751, 54.903, 54.731, 54.121, 54.09, 54.721], "min": [38.323, 37.24, 36.937, 37.587, 38.02, 37.24, 37.24, 37.89, 37.933, 37.37, 37.283, 38.193, 37.76], "max": [90.93, 91.103, 90.497, 90.323, 90.713, 90.93, 91.103, 90.453, 90.757, 89.673, 90.367, 88.113, 90.323], "movingAvg7": [null, null, null, null, null, null, 54.707, 54.582, 54.626, 54.701, 54.637, 54.515, 54.529], "readings": [3276, 6919, 5848, 5759, 5199, 3697, 5487, 5400, 3524, 5598, 5267, 1883, 3580], "summary": {"days": 13, "rows": 61437, "start": "04/03/2026", "end": "08/04/2026", "overallAvg": 54.619, "overallMin": 36.937, "overallMax": 91.103}};
+const fmt = new Intl.NumberFormat('en-US');
+
+document.getElementById('days').textContent = data.summary.days;
+document.getElementById('rows').textContent = fmt.format(data.summary.rows);
+document.getElementById('avg').textContent = data.summary.overallAvg + ' °C';
+document.getElementById('range').textContent = data.summary.overallMin + ' to ' + data.summary.overallMax + ' °C';
+
+Chart.defaults.font.family = 'Segoe UI, Arial, sans-serif';
+Chart.defaults.color = '#374151';
+
+new Chart(document.getElementById('dailyTrend'), {
+  type: 'line',
+  data: {
+    labels: data.labels,
+    datasets: [
+      {
+        label: 'Daily max temperature',
+        data: data.max,
+        borderColor: 'rgba(37, 99, 235, 0.15)',
+        backgroundColor: 'rgba(37, 99, 235, 0.10)',
+        pointRadius: 0,
+        borderWidth: 1,
+        fill: '+1',
+        tension: 0.2
+      },
+      {
+        label: 'Daily min temperature',
+        data: data.min,
+        borderColor: 'rgba(37, 99, 235, 0.15)',
+        backgroundColor: 'rgba(37, 99, 235, 0.10)',
+        pointRadius: 0,
+        borderWidth: 1,
+        fill: false,
+        tension: 0.2
+      },
+      {
+        label: 'Daily average temperature',
+        data: data.avg,
+        borderColor: '#2563eb',
+        backgroundColor: '#2563eb',
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        borderWidth: 3,
+        tension: 0.25
+      },
+      {
+        label: '7-day moving average',
+        data: data.movingAvg7,
+        borderColor: '#d97706',
+        backgroundColor: '#d97706',
+        pointRadius: 3,
+        pointHoverRadius: 6,
+        borderWidth: 3,
+        tension: 0.25
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          afterBody: items => {
+            const index = items[0].dataIndex;
+            return 'Readings: ' + fmt.format(data.readings[index]);
+          },
+          label: ctx => ctx.dataset.label + ': ' + Number(ctx.parsed.y).toFixed(3) + ' °C'
+        }
+      }
+    },
+    scales: {
+      x: {
+        title: { display: true, text: 'Date' },
+        grid: { color: '#eef1f6' },
+        ticks: { maxRotation: 45, minRotation: 0 }
+      },
+      y: {
+        title: { display: true, text: 'Temperature (°C)' },
+        grid: { color: '#e4e8f0' },
+        ticks: { callback: value => value + ' °C' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

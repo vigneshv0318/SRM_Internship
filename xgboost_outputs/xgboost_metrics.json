@@ -1,0 +1,42 @@
+{
+  "fixes_applied": [
+    "FIX1: lag features now computed within-day only (no cross-day contamination)",
+    "FIX2: elapsed_minutes is per-day (resets to 0 each day)",
+    "FIX3: added relative physics features: temp_relative_to_floor, temp_relative_to_peak, temp_change_1min, temp_change_5min, above_threshold",
+    "FIX4: leave-one-day-out CV for honest accuracy (run with --run-cv)",
+    "FIX5: new day forecast uses per-day elapsed_minutes (works on any new day)",
+    "Pressure dropped (constant value, 0 importance)",
+    "temp_lag_60 dropped (pointed to wrong day across gaps)"
+  ],
+  "rows_after_feature_engineering": 4752,
+  "recording_days": 13,
+  "features": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "elapsed_minutes",
+    "temp_lag_1",
+    "temp_lag_2",
+    "temp_lag_3",
+    "temp_lag_5",
+    "temp_lag_10",
+    "temp_lag_15",
+    "temp_lag_30",
+    "temp_roll_mean_5",
+    "temp_roll_mean_15",
+    "temp_roll_std_15",
+    "temp_change_1min",
+    "temp_change_5min",
+    "temp_relative_to_floor",
+    "temp_relative_to_peak",
+    "above_threshold",
+    "Readings"
+  ],
+  "test_mae_celsius": 0.24034938185286706,
+  "test_rmse_celsius": 0.6849057214215561,
+  "test_r2": 0.9964301752775666,
+  "cv_results": {},
+  "threshold_celsius": 81.44,
+  "cool_floor_celsius": 38.46,
+  "peak_temp_celsius": 89.63
+}

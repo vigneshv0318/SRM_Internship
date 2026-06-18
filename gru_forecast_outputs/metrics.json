@@ -1,0 +1,23 @@
+{
+  "source_file": "C:\\Users\\vigne\\Desktop\\SRM\\merged_all_cleaned.csv",
+  "rows_in_cleaned_file": 61437,
+  "rows_after_minute_aggregation": 5155,
+  "date_min": "04/03/2026 09:27",
+  "date_max": "08/04/2026 15:59",
+  "lookback_minutes": 60,
+  "future_steps_minutes": 60,
+  "train_sequences": 4064,
+  "test_sequences": 1031,
+  "epochs_completed": 16,
+  "rmse": 3.754066783875465,
+  "mae": 0.9084752839582044,
+  "r2": 0.9138403002169823,
+  "outputs": {
+    "model": "C:\\Users\\vigne\\Desktop\\SRM\\gru_forecast_outputs\\gru_temperature_model.keras",
+    "scaler": "C:\\Users\\vigne\\Desktop\\SRM\\gru_forecast_outputs\\temperature_scaler.pkl",
+    "test_predictions": "C:\\Users\\vigne\\Desktop\\SRM\\gru_forecast_outputs\\gru_test_predictions.csv",
+    "future_predictions": "C:\\Users\\vigne\\Desktop\\SRM\\gru_forecast_outputs\\gru_future_predictions.csv",
+    "training_loss_plot": "C:\\Users\\vigne\\Desktop\\SRM\\gru_forecast_outputs\\training_loss.png",
+    "test_prediction_plot": "C:\\Users\\vigne\\Desktop\\SRM\\gru_forecast_outputs\\test_prediction_plot.png"
+  }
+}

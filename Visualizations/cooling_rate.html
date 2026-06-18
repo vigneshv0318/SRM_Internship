@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cooling Rate per Day</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #fff; }
+    h2 { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+    p  { font-size: 13px; color: #666; margin-bottom: 14px; }
+    .note { font-size: 12px; color: #888; margin-top: 8px; }
+    .legend { display:flex; gap:16px; margin-top:8px; font-size:12px; color:#666; flex-wrap:wrap; }
+    .legend span { display:flex; align-items:center; gap:4px; }
+    .dot { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <h2>Cooling rate per recording day (&deg;C / hour)</h2>
+  <p>Average rate at which temperature drops from start to end of each recording day. Most days cool at about 5.0-7.9&deg;C/hour. Apr 6 is an outlier because recording started mid-cool at 1:35 PM, compressing the rate artificially.</p>
+  <div style="position:relative; width:100%; height:360px;">
+    <canvas id="chartSpeed" role="img" aria-label="Bar chart of cooling rate per day: most days 5.0 to 7.9 C/hr, Apr 6 outlier at 18.5 C/hr">Most days: 5.0-7.9 &deg;C/hr. Apr 6 outlier: 18.5 &deg;C/hr due to late recording start.</canvas>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:rgba(55,138,221,0.65);"></span>Normal (5.0-7.9&deg;C/hr)</span>
+    <span><span class="dot" style="background:rgba(186,117,23,0.75);"></span>Slightly fast (7.9-10.1&deg;C/hr)</span>
+    <span><span class="dot" style="background:rgba(226,75,74,0.75);"></span>Outlier (&gt;10.1&deg;C/hr)</span>
+  </div>
+  <p class="note">* Apr 6 recorded only 2.6 hrs of the cooling window (started at 13:35). Not a real anomaly.</p>
+
+<script>
+const days  = ['Mar 4','Mar 11','Mar 13','Mar 16','Mar 17','Mar 18','Mar 20','Mar 23','Mar 24','Apr 1','Apr 2','Apr 6*','Apr 8'];
+const rates = [6.4, 5.0, 5.8, 5.9, 5.9, 5.9, 6.5, 6.5, 7.9, 6.3, 6.5, 18.5, 10.1];
+const colors = rates.map(r =>
+  r > 10.1 ? 'rgba(226,75,74,0.75)' :
+  r > 7.9 ? 'rgba(186,117,23,0.75)' :
+            'rgba(55,138,221,0.65)'
+);
+
+new Chart(document.getElementById('chartSpeed'), {
+  type: 'bar',
+  data: {
+    labels: days,
+    datasets: [{
+      label: 'Cooling rate (\u00B0C/hr)',
+      data: rates,
+      backgroundColor: colors,
+      borderWidth: 0,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => 'Cooling rate: ' + ctx.parsed.y.toFixed(1) + ' \u00B0C/hr'
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { font: { size: 12 }, maxRotation: 45, autoSkip: false }
+      },
+      y: {
+        title: { display: true, text: '\u00B0C per hour' },
+        ticks: { callback: v => v + ' \u00B0C/hr' },
+        min: 0
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

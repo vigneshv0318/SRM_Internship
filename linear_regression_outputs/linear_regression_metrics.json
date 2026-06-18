@@ -1,0 +1,41 @@
+{
+  "source_file": "C:\\Users\\vigne\\Desktop\\SRM\\Csv\\merged_all_cleaned.csv",
+  "raw_rows_after_cleaning": 61437,
+  "minute_level_rows": 5155,
+  "model_rows_after_lag_features": 5094,
+  "train_rows": 4075,
+  "test_rows": 1019,
+  "split": "80% train / 20% test, chronological",
+  "target": "next minute temperature",
+  "features": [
+    "Pressure",
+    "Readings",
+    "hour",
+    "minute",
+    "day_of_week",
+    "elapsed_minutes",
+    "temp_lag_1",
+    "temp_lag_2",
+    "temp_lag_3",
+    "temp_lag_5",
+    "temp_lag_10",
+    "temp_lag_15",
+    "temp_lag_30",
+    "temp_lag_60",
+    "temp_roll_mean_5",
+    "temp_roll_mean_15",
+    "temp_roll_mean_60",
+    "temp_roll_std_15"
+  ],
+  "mae": 0.6692145985069515,
+  "rmse": 2.824657286542012,
+  "r2": 0.9511944064532807,
+  "future_steps_minutes": 60,
+  "outputs": {
+    "model": "C:\\Users\\vigne\\Desktop\\SRM\\linear_regression_outputs\\linear_regression_temperature_model.pkl",
+    "test_predictions": "C:\\Users\\vigne\\Desktop\\SRM\\linear_regression_outputs\\linear_regression_test_predictions.csv",
+    "future_predictions": "C:\\Users\\vigne\\Desktop\\SRM\\linear_regression_outputs\\linear_regression_future_predictions.csv",
+    "coefficients": "C:\\Users\\vigne\\Desktop\\SRM\\linear_regression_outputs\\linear_regression_coefficients.csv",
+    "test_plot": "C:\\Users\\vigne\\Desktop\\SRM\\linear_regression_outputs\\linear_regression_test_plot.png"
+  }
+}
